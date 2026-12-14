@@ -1,0 +1,45 @@
+backend:
+  name: github
+  repo: kaleo-photograph/kaleo-photograph.github.io
+  branch: main
+  # 在 GitHub 创建 OAuth App 后，把 Client ID 填到这里
+  app_id: YOUR_OAUTH_CLIENT_ID
+  # 若使用 GitHub Pages 自定义域名或项目仓库，可能需要打开下面这行
+  # base_url: https://your-username.github.io
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: notes
+    label: 动态
+    label_singular: 一条动态
+    folder: src/content/notes
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}-{{minute}}"
+    summary: "{{title}}"
+    fields:
+      - { label: 标题（可留空）, name: title, widget: string, required: false }
+      - { label: 日期, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 草稿（勾选后不发布）, name: draft, widget: boolean, default: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: projects
+    label: 作品
+    label_singular: 一个作品
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 简介, name: description, widget: text }
+      - { label: 日期, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { label: 封面图, name: cover, widget: image, required: false }
+      - { label: 在线链接, name: link, widget: string, required: false }
+      - { label: 源码链接, name: repo, widget: string, required: false }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 首页推荐, name: featured, widget: boolean, default: false }
+      - { label: 草稿（勾选后不发布）, name: draft, widget: boolean, default: false }
+      - { label: 正文, name: body, widget: markdown }

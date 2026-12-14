@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = '一个持续更新的个人网站：动态、作品与想法。',
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => base + p.replace(/^\//, '');
+const isActive = (href: string) => {
+  const target = link(href);
+  return target === '/' ? path === '/' || path === '/index.html' : path.startsWith(target);
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={link('/')}>万花筒照片<span>.</span></a>
+        <nav class="nav">
+          <a href={link('/notes/')} aria-current={isActive('/notes') ? 'page' : undefined}>动态</a>
+          <a href={link('/projects/')} aria-current={isActive('/projects') ? 'page' : undefined}>作品</a>
+          <a href={link('/about/')} aria-current={isActive('/about') ? 'page' : undefined}>关于</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        © {new Date().getFullYear()} 万花筒照片 · 用 Astro 与 GitHub 构建
+      </div>
+    </footer>
+  </body>
+</html>

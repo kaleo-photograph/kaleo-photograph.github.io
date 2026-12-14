@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+
+interface Props {
+  note: any;
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const dateStr = note.data.date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="note">
+  <div class="note-meta">
+    <time>{dateStr}</time>
+    {note.data.tags.length > 0 && (
+      <div class="tags">
+        {note.data.tags.map((tag: string) => <span class="tag">#{tag}</span>)}
+      </div>
+    )}
+  </div>
+  {note.data.title && <h3>{note.data.title}</h3>}
+  <div class="note-body">
+    <Content />
+  </div>
+</article>

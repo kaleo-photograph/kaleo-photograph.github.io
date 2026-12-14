@@ -1,0 +1,22 @@
+---
+interface Props {
+  project: any;
+}
+
+const { project } = Astro.props;
+const d = project.data;
+---
+
+<article class="project-card">
+  <h3>{d.title}</h3>
+  <p class="desc">{d.description}</p>
+  {d.tags.length > 0 && (
+    <div class="tags">
+      {d.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+    </div>
+  )}
+  <div class="links">
+    {d.link && <a href={d.link} target="_blank" rel="noopener noreferrer">在线预览 →</a>}
+    {d.repo && <a href={d.repo} target="_blank" rel="noopener noreferrer">源码 →</a>}
+  </div>
+</article>
