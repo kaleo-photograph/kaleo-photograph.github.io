@@ -3,7 +3,7 @@ title: Memo 笔记工具
 description: 一个本地优先的极简笔记应用，支持双向链接与全文搜索。
 date: 2026-09-05
 link: https://example.com/memo
-repo: https://github.com/your-username/memo
+repo: https://github.com/kaleo-photograph/memo
 tags:
   - 应用
   - 本地优先

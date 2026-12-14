@@ -1,11 +1,6 @@
 backend:
-  name: github
-  repo: kaleo-photograph/kaleo-photograph.github.io
-  branch: main
-  # 在 GitHub 创建 OAuth App 后，把 Client ID 填到这里
-  app_id: 0v231i51ucdwYo0atRBu
-  # 若使用 GitHub Pages 自定义域名或项目仓库，可能需要打开下面这行
-  # base_url: https://your-username.github.io
+  name: turbo-github
+  turbo_site_id: 51e773c7-8097-49d5-9dcf-a13f964892ab
 
 media_folder: public/images
 public_folder: /images
